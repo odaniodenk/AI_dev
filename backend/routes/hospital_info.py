@@ -1,4 +1,6 @@
 from fastapi import APIRouter, HTTPException
+import sys
+sys.path.append('/app/backend')
 from models.hospital_info import HospitalInfo, HospitalInfoUpdate
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
