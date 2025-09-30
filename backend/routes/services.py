@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from typing import List
+import sys
+sys.path.append('/app/backend')
 from models.service import Service, ServiceCreate, ServiceUpdate
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
