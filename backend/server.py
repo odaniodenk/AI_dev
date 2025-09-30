@@ -6,16 +6,16 @@ import os
 import logging
 from pathlib import Path
 
-# Import route modules
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
+# Import route modules after loading env
 from routes.doctors import router as doctors_router
 from routes.appointments import router as appointments_router
 from routes.beds import router as beds_router
 from routes.services import router as services_router
 from routes.hospital_info import router as hospital_info_router
 from routes.dashboard import router as dashboard_router
-
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
