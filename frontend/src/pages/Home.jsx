@@ -15,7 +15,9 @@ import {
   Calendar,
   Award
 } from "lucide-react";
-import { hospitalInfo, services, doctors, announcements } from "../data/mock";
+import { useState, useEffect } from "react";
+import { api } from "../services/api";
+import { toast } from "sonner";
 
 const Home = () => {
   const stats = [
