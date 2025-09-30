@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException, Query
 from typing import List, Optional
+import sys
+sys.path.append('/app/backend')
 from models.bed import Bed, BedCreate, BedUpdate, PatientAdmit
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
