@@ -20,12 +20,113 @@ import { api } from "../services/api";
 import { toast } from "sonner";
 
 const Home = () => {
-  const stats = [
-    { icon: Users, label: "Pasien Terlayani", value: "50,000+", color: "text-blue-600" },
-    { icon: Stethoscope, label: "Dokter Ahli", value: "25+", color: "text-green-600" },
-    { icon: Activity, label: "Layanan", value: "15+", color: "text-purple-600" },
-    { icon: Award, label: "Pengalaman", value: "20+ Tahun", color: "text-orange-600" }
+  const [hospitalInfo, setHospitalInfo] = useState(null);
+  const [services, setServices] = useState([]);
+  const [doctors, setDoctors] = useState([]);
+  const [dashboardStats, setDashboardStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const announcements = [
+    {
+      date: "15 Januari 2024",
+      title: "Jadwal Libur Tahun Baru Imlek",
+      content: "Pelayanan normal kecuali IGD tetap 24 jam"
+    },
+    {
+      date: "10 Januari 2024", 
+      title: "Program Vaksinasi COVID-19 Booster",
+      content: "Tersedia setiap hari Senin-Jumat pukul 08:00-12:00"
+    },
+    {
+      date: "5 Januari 2024",
+      title: "Pelayanan BPJS Kesehatan",
+      content: "Pastikan kartu BPJS aktif sebelum berobat"
+    }
   ];
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const [hospitalResponse, servicesResponse, doctorsResponse, statsResponse] = await Promise.all([
+        api.getHospitalInfo(),
+        api.getServicesGrouped(),
+        api.getDoctors({ active_only: true }),
+        api.getDashboardStats()
+      ]);
+      
+      setHospitalInfo(hospitalResponse.data);
+      setServices(servicesResponse.data);
+      setDoctors(doctorsResponse.data);
+      setDashboardStats(statsResponse.data);
+    } catch (error) {
+      toast.error("Gagal memuat data. Menggunakan data default.");
+      // Fallback to default data
+      setHospitalInfo({
+        name: "RSUD dr Abdul Rivai",
+        tagline: "Melayani Dengan Hati, Mengobati Dengan Ilmu",
+        address: "Jl. Lintas Sumatera KM 7, Martapura, Kabupaten Ogan Komering Ulu Timur",
+        phone: "(0735) 324567",
+        emergency: "119",
+        email: "info@rsudabdulrivai.go.id",
+        website: "www.rsudabdulrivai.go.id"
+      });
+      setServices([{
+        category: "Pelayanan Medis Unggulan",
+        items: [
+          { name: "IGD 24 Jam", description: "Pelayanan gawat darurat 24 jam" },
+          { name: "Bedah Umum", description: "Pelayanan bedah modern" },
+          { name: "Rawat Inap", description: "Kamar rawat inap nyaman" }
+        ]
+      }]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const stats = [
+    { 
+      icon: Users, 
+      label: "Pasien Terlayani", 
+      value: "50,000+", 
+      color: "text-blue-600" 
+    },
+    { 
+      icon: Stethoscope, 
+      label: "Dokter Ahli", 
+      value: dashboardStats?.overview.total_doctors || "25+", 
+      color: "text-green-600" 
+    },
+    { 
+      icon: Activity, 
+      label: "Layanan", 
+      value: dashboardStats?.overview.total_services || "15+", 
+      color: "text-purple-600" 
+    },
+    { 
+      icon: Award, 
+      label: "Pengalaman", 
+      value: "20+ Tahun", 
+      color: "text-orange-600" 
+    }
+  ];
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <Activity className="h-12 w-12 animate-spin text-blue-600 mx-auto mb-4" />
+          <p className="text-lg text-gray-600">Memuat halaman...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!hospitalInfo) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen">
