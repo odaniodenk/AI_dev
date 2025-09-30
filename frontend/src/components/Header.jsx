@@ -12,6 +12,7 @@ const Header = () => {
     { name: "Beranda", href: "/" },
     { name: "Dokter", href: "/doctors" },
     { name: "Layanan", href: "/services" },
+    { name: "Tempat Tidur", href: "/bed-status" },
     { name: "Booking", href: "/booking" },
     { name: "Kontak", href: "/contact" }
   ];
